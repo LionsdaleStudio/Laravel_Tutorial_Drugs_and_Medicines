@@ -1,0 +1,19 @@
+h1 {
+    color: blue;
+}
+
+a {
+    text-decoration: none;
+    border: solid black 1px;
+    border-radius: 5px;
+    font-size: large;
+    padding: 5px;
+    margin: 5px;
+    background-color: rgb(18, 103, 201);
+    color: white;
+    cursor: pointer;
+}
+
+a:hover {
+    background-color: rgb(3, 48, 99);
+}
