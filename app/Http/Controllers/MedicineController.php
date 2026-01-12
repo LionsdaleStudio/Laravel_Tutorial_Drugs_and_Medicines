@@ -24,7 +24,7 @@ class MedicineController extends Controller
      */
     public function create()
     {
-        //
+        echo "This is the Medicine Controller Create function.";
     }
 
     /**

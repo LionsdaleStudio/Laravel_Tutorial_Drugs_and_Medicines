@@ -17,3 +17,28 @@ a {
 a:hover {
     background-color: rgb(3, 48, 99);
 }
+
+/* Táblázat */
+table, td, th {
+    border: 1px solid black;
+    border-collapse: collapse;
+    padding: 5px;
+}
+
+td, th {
+    max-width: 300px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+tr:hover {
+    background-color: aqua;
+    cursor: pointer;
+}
+
+/* Forms */
+
+.actionForm {
+    display: inline;
+}

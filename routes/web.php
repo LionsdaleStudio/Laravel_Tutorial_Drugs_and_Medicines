@@ -20,7 +20,12 @@ Route::get('/medicines/create', [MedicineController::class, "create"])->name("me
 
 /* Saját paraméteres url létrehozása
 Route::get('/medicines/mutasd/{parameter}', [MedicineController::class, "mutasd"])->name("mutasd"); 
- */
+Route::get('/medicines/mutasd2/{param}', function ($param) {
+    echo $param;
+})->name("mutasd2"); 
+*/
+
+
 
 //Resource controller resource funkcióinak (index, create, store, edit, update, show, destroy) útvonallal történő  ellátása egyben
 Route::resource("/medicines", MedicineController::class);

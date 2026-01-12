@@ -39,14 +39,16 @@ class DrugSeeder extends Seeder
                 "quantity" => 100,
                 "price" => 99.9,
                 "synthetic" => false,
-                "discovered" => "1886-01-05"
+                "discovered" => "1886-01-05",
+                "created_at" => now(),
             ],
             [
                 "name" => "Heroin",
                 "quantity" => 23,
                 "price" => 1234.12,
                 "synthetic" => true,
-                "discovered" => "1945-01-05"
+                "discovered" => "1945-01-05",
+                "created_at" => now(),
             ]
         ]);
 
@@ -56,7 +58,9 @@ class DrugSeeder extends Seeder
        /*  $sajatDrug = new Drug();
         $sajatDrug->name = "Meth";
         ...
-        $sajatDrug->save(); */
+        $sajatDrug->save(); 
+        //Specifikusan a save() parancs ment az adatbázisba
+        */
 
     }
 }
