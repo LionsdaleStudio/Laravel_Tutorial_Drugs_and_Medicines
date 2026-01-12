@@ -24,7 +24,7 @@ class MedicineController extends Controller
      */
     public function create()
     {
-        echo "This is the Medicine Controller Create function.";
+        return view("medicines.create");
     }
 
     /**
@@ -32,7 +32,23 @@ class MedicineController extends Controller
      */
     public function store(StoreMedicineRequest $request)
     {
-        //
+        echo "Elkezdtem a tárolást";
+        //A kérés összes input adata alapján, csinál egy Insert Into medicines... sql kódot és futtatja a db-ben.
+        //Ha azonnal lehet csinálni az új sort, akkor:
+        Medicine::create($request->all());
+
+        //Ha bele kell nyúlnod az adatokba tárolás előtt
+        /* $newMed = new Medicine($request->all()); //Nem tárolja sehol, de megcsinálja newMed néven az új objektumot az elérhető adatok alapján
+        $newMed->year = 400;
+        $newMed->image = "tarolokep.png";
+        $newMed->save(); //Nem ellenőrzi, hogy a fillable változó a modellben enged-e Mass Assignmentet hiszen a szerveren készül a modell és lesz tárolásra küldve
+        dd($newMed); */
+
+        //Visszairányítás oda, ahonnan jöttél
+        //return back()->with("message", "Sikeres feltöltés");
+
+        //Átirányítás más útvonalra
+        return redirect()->route("medicines.index")->with("msg", "$request->name added successfuly");
     }
 
     /**
@@ -40,7 +56,7 @@ class MedicineController extends Controller
      */
     public function show(Medicine $medicine)
     {
-        //
+        return view("medicines.show", ["medicine" => $medicine]);
     }
 
     /**
@@ -48,7 +64,7 @@ class MedicineController extends Controller
      */
     public function edit(Medicine $medicine)
     {
-        //
+        return view("medicines.edit", ["medicine" => $medicine]);
     }
 
     /**
@@ -56,7 +72,10 @@ class MedicineController extends Controller
      */
     public function update(UpdateMedicineRequest $request, Medicine $medicine)
     {
-        //
+        $oldname = $medicine->name; //Régi név megtartása a válasz üzenethez, mivel a return résznél már a modell is frissül ha változik a név
+        $medicine->update($request->all());
+        return redirect()->route("medicines.index")->with("msg", "$oldname was updated successfuly");
+
     }
 
     /**
@@ -64,6 +83,8 @@ class MedicineController extends Controller
      */
     public function destroy(Medicine $medicine)
     {
-        //
+        $medicine->delete();
+        return redirect()->route("medicines.index")->with("msg", "$medicine->name was deleted successfuly");
+
     }
 }

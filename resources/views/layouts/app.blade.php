@@ -15,6 +15,8 @@
     <a href="{{route('medicines.index')}}">List all Medicines</a>
     <a href="{{route('drugs.index')}}">List all Drugs</a>
 
-    @yield("content")
+    <div class="container">
+        @yield("content")
+    </div>
 </body>
 </html>

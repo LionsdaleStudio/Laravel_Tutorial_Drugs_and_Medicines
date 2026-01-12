@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string("name");
             $table->integer("year");
-            $table->boolean("prescription");
+            $table->boolean("prescription")->default(false);
             $table->text("effect");
             $table->string("image")->default("placeholder.png");
             $table->foreignId("inventor_id")->nullable()->constrained()->onDelete("set null");

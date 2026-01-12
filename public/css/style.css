@@ -1,3 +1,15 @@
+.container {
+    display: flex;
+    margin: 25px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.container hr {
+    width: 50%;
+}
+
 h1 {
     color: blue;
 }
@@ -19,6 +31,10 @@ a:hover {
 }
 
 /* Táblázat */
+table {
+    margin-top: 25px;
+}
+
 table, td, th {
     border: 1px solid black;
     border-collapse: collapse;
@@ -41,4 +57,46 @@ tr:hover {
 
 .actionForm {
     display: inline;
+}
+
+.form-container {
+    border: solid 1px black;
+    box-shadow: 1px 1px 1px 1px rgb(116, 109, 109);
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+label {
+    user-select: none;
+    -moz-user-select: none; /* Depricated */
+    -webkit-user-select: none; /* Depricated */
+    -ms-user-select: none; /* Depricated */
+}
+
+.form-container .input-container {
+    margin-bottom: 10px;
+}
+
+.form-container .input-container label {
+    display: block;
+    width: 100%;
+}
+
+.form-container .input-container input {
+    display: block;
+    width: 100%;
+}
+
+.form-container .input-container-checkbox {
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content:flex-start;
+}
+
+.button-container {
+    text-align: center;
 }

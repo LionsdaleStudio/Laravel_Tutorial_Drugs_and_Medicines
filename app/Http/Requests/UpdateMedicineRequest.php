@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateMedicineRequest extends FormRequest
 {
@@ -11,7 +12,7 @@ class UpdateMedicineRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +23,11 @@ class UpdateMedicineRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "name" => ["required", "string", "unique:medicines,name," . $this->medicine->id], //unique:táblaneve,oszlopneve,melyikIDlehetugyanaz
+            //"name" => ["required", "string", Rule::unique("medicines", "name")->ignore($this->medicine->id) ], 
+            "prescription" => ["boolean"],
+            "effect" => ["required", "string"],
+            "year" => ["integer", "min:0", "max:" . now()->year]
         ];
     }
 }
