@@ -45,4 +45,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+
+    //RELATIONS
+
+    public function medicines() { //Lekéri a user ősszes gyógyszerét
+        return $this->belongsToMany(Medicine::class);
+    }
+
 }

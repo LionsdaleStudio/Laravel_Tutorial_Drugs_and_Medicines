@@ -18,4 +18,13 @@ class Medicine extends Model
         "effect",
         "year"
     ];
+
+    //Relations
+    public function inventor() { //Egy medicine modell, egy darab feltalálóhoz tartozik
+        return $this->belongsTo(Inventor::class);
+    }
+
+    public function users() { //Lekéri egy gyógyszer összes használóját
+        return $this->belongsToMany(User::class);
+    }
 }

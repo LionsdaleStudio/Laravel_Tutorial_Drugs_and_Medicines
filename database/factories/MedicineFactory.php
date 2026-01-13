@@ -21,6 +21,7 @@ class MedicineFactory extends Factory
             'year' => fake()->year(),
             'prescription' => fake()->boolean(),
             'effect' => fake()->sentences(3,true),
+            'inventor_id' => fake()->numberBetween(1,10)
         ];
     }
 }

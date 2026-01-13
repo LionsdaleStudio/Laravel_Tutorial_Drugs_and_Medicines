@@ -14,6 +14,7 @@
     <hr>
     <a href="{{route('medicines.index')}}">List all Medicines</a>
     <a href="{{route('drugs.index')}}">List all Drugs</a>
+    <a href="{{route('inventors.index')}}">List all Inventors</a>
 
     <div class="container">
         @yield("content")

@@ -26,13 +26,18 @@
                     <td>{{ $medicine->year }}</td>
                     <td><input type="checkbox" {{ $medicine->prescription ? 'checked' : '' }} disabled></td>
                     <td>{{ $medicine->effect }}</td>
-                    <td>{{ $medicine->inventor_id }}</td>
+                    <td>{{ $medicine?->inventor?->name }}</td> {{-- Nincs error, ha nincs inventor, csak üresen marad (nullsafe operator [?->] --}}
+                    {{-- Ha le akarod kezelni, hogy nincs adat, nem csak üresen hagyni --}}
+                    {{-- isset($medicine->inventor->name) == false ? 'Nincs adat' : $medicine->inventor->name --}}
                     <td>
-                        <form action="{{ route("medicines.show", $medicine) }}" class="actionForm"><button>Show</button></form>
+                        <form action="{{ route('medicines.show', $medicine) }}" class="actionForm"><button>Show</button>
+                        </form>
+                        <form action="{{ route('medicines.users', $medicine) }}" class="actionForm"><button>Users</button>
+                        </form>
                         <form action="{{ route('medicines.edit', $medicine) }}" class="actionForm"><button>Edit</button>
                         </form>
                         <form action="{{ route('medicines.destroy', $medicine) }}" class="actionForm" method="POST">
-                            @method("DELETE")
+                            @method('DELETE')
                             @csrf
                             <button>Delete</button>
                         </form>
@@ -41,4 +46,7 @@
             @endforeach
         </tbody>
     </table>
+    @can('update', Medicine::class)
+        
+    @endcan
 @endsection

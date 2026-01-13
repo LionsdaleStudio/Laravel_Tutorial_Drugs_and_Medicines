@@ -18,7 +18,8 @@ class InventorSeeder extends Seeder
             "birthdate" => "1906-01-11",
             "sex" => false,
             "age" => 102,
-            "email" => "albert.hofmann@szandozva.ch"
+            "email" => "albert.hofmann@szandozva.ch",
+            "city_id" => 1
         ]);
 
         Inventor::create([

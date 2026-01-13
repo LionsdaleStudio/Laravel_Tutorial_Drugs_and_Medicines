@@ -13,7 +13,10 @@ class InventorController extends Controller
      */
     public function index()
     {
-        //
+        //Kapcsolati Teszt jelleggel
+        $inventors = Inventor::all(); //Tömböt ad vissza
+        //dd($inventors[10]?->medicines); //0-tól indexel szóval a 10. index a 11 IDval rendelkező Inventor
+        return view("inventors.index", ["inventors" => $inventors]);
     }
 
     /**

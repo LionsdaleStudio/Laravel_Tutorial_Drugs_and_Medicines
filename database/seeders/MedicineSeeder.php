@@ -53,6 +53,6 @@ class MedicineSeeder extends Seeder
             'image' => 'metformin.png',
         ]);
 
-        Medicine::factory(10)->create();
+        Medicine::factory(100)->create();
     }
 }

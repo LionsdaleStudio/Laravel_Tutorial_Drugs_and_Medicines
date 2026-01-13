@@ -2,6 +2,7 @@
 
 //Használt osztályok
 use App\Http\Controllers\DrugController;
+use App\Http\Controllers\InventorController;
 use App\Http\Controllers\MedicineController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,5 +29,9 @@ Route::get('/medicines/mutasd2/{param}', function ($param) {
 
 
 //Resource controller resource funkcióinak (index, create, store, edit, update, show, destroy) útvonallal történő  ellátása egyben
+
+Route::get("/medicineusers/{medicine}", [MedicineController::class, "medicineusers"])->name("medicines.users"); //Saját funkció
 Route::resource("/medicines", MedicineController::class);
+
 Route::resource("/drugs", DrugController::class);
+Route::resource("/inventors", InventorController::class);

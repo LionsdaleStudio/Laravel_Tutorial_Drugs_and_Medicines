@@ -87,4 +87,10 @@ class MedicineController extends Controller
         return redirect()->route("medicines.index")->with("msg", "$medicine->name was deleted successfuly");
 
     }
+
+    public function medicineusers(Medicine $medicine)
+    {
+        $medicine_users = $medicine->users;
+        return view("medicines.users", ["medicine" => $medicine, "medicine_users" => $medicine_users]);
+    }
 }
